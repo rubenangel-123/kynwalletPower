@@ -9,14 +9,14 @@
 
 **Propósito**: dejar documentada la configuración de demostración necesaria para ejecutar el flujo localmente.
 
-- [ ] T001 Actualizar `specs/002-registro-usuarios/quickstart.md` con los pasos para copiar `.env.example` a `.env.local`, configurar únicamente cuentas ficticias en `VITE_DEMO_USERS` y arrancar la app con `npm run dev`.
+- [X] T001 Actualizar `specs/002-registro-usuarios/quickstart.md` con los pasos para copiar `.env.example` a `.env.local`, configurar únicamente cuentas ficticias en `VITE_DEMO_USERS` y arrancar la app con `npm run dev`.
 
 ## Fase 2: Fundamentos y bloqueos previos
 
 **Propósito**: resolver las decisiones externas que bloquean la implementación.
 
-- [x] T002 [P] Registrar en `specs/002-registro-usuarios/spec.md`, `specs/002-registro-usuarios/research.md`, `specs/002-registro-usuarios/contracts/ui-registration.md` y `specs/002-registro-usuarios/quickstart.md` la decisión del usuario del 2026-12-02: no incluir una URL ni enlace en esta demostración; mantener obligatoria la aceptación y añadir la URL oficial en una actualización futura.
-- [x] T003 [P] Registrar en `specs/002-registro-usuarios/plan.md` la aprobación del usuario del 2026-12-02 para la excepción temporal de la Constitución 8.7 y su vencimiento: antes de autenticación de producción o el 2027-03-02, lo que ocurra primero.
+- [X] T002 [P] Registrar en `specs/002-registro-usuarios/spec.md`, `specs/002-registro-usuarios/research.md`, `specs/002-registro-usuarios/contracts/ui-registration.md` y `specs/002-registro-usuarios/quickstart.md` la decisión del usuario del 2026-12-02: no incluir una URL ni enlace en esta demostración; mantener obligatoria la aceptación y añadir la URL oficial en una actualización futura.
+- [X] T003 [P] Registrar en `specs/002-registro-usuarios/plan.md` la aprobación del usuario del 2026-12-02 para la excepción temporal de la Constitución 8.7 y su vencimiento: antes de autenticación de producción o el 2027-03-02, lo que ocurra primero.
 
 **Punto de control**: T002 y T003 están resueltas y documentadas. La URL oficial no es un bloqueo para esta demostración.
 
@@ -28,23 +28,23 @@
 
 ### Pruebas de la historia 1 (TDD: escribir primero y comprobar que fallen)
 
-- [ ] T004 [P] [US1] Escribir pruebas de validación para campos y límites del registro en `src/domain/registration.test.ts`.
-- [ ] T005 [P] [US1] Escribir pruebas del caso de uso para validar datos antes de llamar al gateway y manejar creación, correo duplicado y configuración no disponible en `src/application/register.test.ts`.
-- [ ] T006 [P] [US1] Escribir pruebas del almacén compartido y del contrato del adaptador de registro, incluidos duplicados normalizados y disponibilidad, en `src/infrastructure/InMemoryDemoAccountStore.test.ts` y `src/infrastructure/InMemoryRegistrationGateway.test.ts`.
-- [ ] T007 [P] [US1] Escribir una prueba de envío exitoso del formulario con términos aceptados y resultados del registro en `src/ui/features/registration/RegistrationForm.test.tsx`.
-- [ ] T008 [P] [US1] Escribir una prueba de integración de la app para el registro exitoso, la navegación a `/login` y el mensaje de éxito sin exponer contraseñas en `src/App.test.tsx`.
+- [X] T004 [P] [US1] Escribir pruebas de validación para campos y límites del registro en `src/domain/registration.test.ts`.
+- [X] T005 [P] [US1] Escribir pruebas del caso de uso para validar datos antes de llamar al gateway y manejar creación, correo duplicado y configuración no disponible en `src/application/register.test.ts`.
+- [X] T006 [P] [US1] Escribir pruebas del almacén compartido y del contrato del adaptador de registro, incluidos duplicados normalizados y disponibilidad, en `src/infrastructure/InMemoryDemoAccountStore.test.ts` y `src/infrastructure/InMemoryRegistrationGateway.test.ts`.
+- [X] T007 [P] [US1] Escribir una prueba de envío exitoso del formulario con términos aceptados y resultados del registro en `src/ui/features/registration/RegistrationForm.test.tsx`.
+- [X] T008 [P] [US1] Escribir una prueba de integración de la app para el registro exitoso, la navegación a `/login` y el mensaje de éxito sin exponer contraseñas en `src/App.test.tsx`.
 
 ### Implementación de la historia 1
 
-- [ ] T009 [P] [US1] Implementar tipos y validación de registro en `src/domain/registration.ts`, siguiendo las reglas canónicas de `specs/002-registro-usuarios/data-model.md`: `Registration input.fullName`, `Registration input.email`, `Registration input.password`, `Registration input.confirmPassword` y `Registration input.acceptedTerms`; reutilizar la normalización y validaciones de correo y contraseña que ya existen.
-- [ ] T010 [US1] Crear el puerto `RegistrationGateway` en `src/application/ports/RegistrationGateway.ts` y el caso de uso en `src/application/register.ts`; validar antes de delegar y devolver resultados explícitos sin incluir credenciales.
-- [ ] T011 [P] [US1] Implementar `InMemoryDemoAccountStore` en `src/infrastructure/InMemoryDemoAccountStore.ts` para compartir las cuentas iniciales y las registradas, distinguir configuración no disponible y añadir cuentas sin reemplazar correos normalizados existentes.
-- [ ] T012 [US1] Implementar `InMemoryRegistrationGateway` en `src/infrastructure/InMemoryRegistrationGateway.ts` sobre el almacén compartido y devolver los resultados `created`, `email-already-registered` o `unavailable` del contrato `specs/002-registro-usuarios/contracts/registration-gateway.md`.
-- [ ] T013 [US1] Adaptar `src/infrastructure/InMemoryAuthGateway.ts` para autenticar desde `InMemoryDemoAccountStore` y actualizar `src/infrastructure/InMemoryAuthGateway.test.ts` para conservar los contratos de login existentes y permitir iniciar sesión con una cuenta recién creada.
-- [ ] T014 [US1] Actualizar `src/main.tsx` para crear una sola instancia de `InMemoryDemoAccountStore` desde `loadDemoAccounts` e inyectarla tanto en el adaptador de autenticación como en el de registro.
-- [ ] T015 [US1] Crear `src/ui/features/registration/RegistrationForm.tsx`, `src/ui/features/registration/RegistrationForm.module.css` y `src/ui/features/registration/RegistrationScreen.tsx` con los campos y acciones del diseño; impedir el registro si los datos no son válidos, mostrar el texto de términos sin enlace y presentar resultados de éxito, duplicado, indisponibilidad o fallo inesperado sin revelar detalles internos.
-- [ ] T016 [P] [US1] Extender `src/ui/layout/BrandPanel/BrandPanel.tsx` para aceptar el texto específico de registro sin alterar los textos predeterminados que usa el login.
-- [ ] T017 [US1] Actualizar `src/App.tsx` para renderizar `/register` y `/login`, navegar a `/login` después del registro exitoso y pasar un aviso de éxito a `src/ui/features/login/LoginForm.tsx`; mantener la cuenta compartida durante la navegación SPA.
+- [X] T009 [P] [US1] Implementar tipos y validación de registro en `src/domain/registration.ts`, siguiendo las reglas canónicas de `specs/002-registro-usuarios/data-model.md`: `Registration input.fullName`, `Registration input.email`, `Registration input.password`, `Registration input.confirmPassword` y `Registration input.acceptedTerms`; reutilizar la normalización y validaciones de correo y contraseña que ya existen.
+- [X] T010 [US1] Crear el puerto `RegistrationGateway` en `src/application/ports/RegistrationGateway.ts` y el caso de uso en `src/application/register.ts`; validar antes de delegar y devolver resultados explícitos sin incluir credenciales.
+- [X] T011 [P] [US1] Implementar `InMemoryDemoAccountStore` en `src/infrastructure/InMemoryDemoAccountStore.ts` para compartir las cuentas iniciales y las registradas, distinguir configuración no disponible y añadir cuentas sin reemplazar correos normalizados existentes.
+- [X] T012 [US1] Implementar `InMemoryRegistrationGateway` en `src/infrastructure/InMemoryRegistrationGateway.ts` sobre el almacén compartido y devolver los resultados `created`, `email-already-registered` o `unavailable` del contrato `specs/002-registro-usuarios/contracts/registration-gateway.md`.
+- [X] T013 [US1] Adaptar `src/infrastructure/InMemoryAuthGateway.ts` para autenticar desde `InMemoryDemoAccountStore` y actualizar `src/infrastructure/InMemoryAuthGateway.test.ts` para conservar los contratos de login existentes y permitir iniciar sesión con una cuenta recién creada.
+- [X] T014 [US1] Actualizar `src/main.tsx` para crear una sola instancia de `InMemoryDemoAccountStore` desde `loadDemoAccounts` e inyectarla tanto en el adaptador de autenticación como en el de registro.
+- [X] T015 [US1] Crear `src/ui/features/registration/RegistrationForm.tsx`, `src/ui/features/registration/RegistrationForm.module.css` y `src/ui/features/registration/RegistrationScreen.tsx` con los campos y acciones del diseño; impedir el registro si los datos no son válidos, mostrar el texto de términos sin enlace y presentar resultados de éxito, duplicado, indisponibilidad o fallo inesperado sin revelar detalles internos.
+- [X] T016 [P] [US1] Extender `src/ui/layout/BrandPanel/BrandPanel.tsx` para aceptar el texto específico de registro sin alterar los textos predeterminados que usa el login.
+- [X] T017 [US1] Actualizar `src/App.tsx` para renderizar `/register` y `/login`, navegar a `/login` después del registro exitoso y pasar un aviso de éxito a `src/ui/features/login/LoginForm.tsx`; mantener la cuenta compartida durante la navegación SPA.
 
 **Punto de control**: la historia debe permitir registrar una cuenta, verla en el login durante la sesión actual y rechazar un duplicado sin modificar la cuenta existente.
 
@@ -56,13 +56,13 @@
 
 ### Pruebas de la historia 2
 
-- [ ] T018 [P] [US2] Agregar pruebas de errores inline para campos vacíos, nombre de una palabra, correo inválido, contraseña fuera de límites, confirmación distinta, términos no aceptados, limpieza del error y foco en el primer campo inválido en `src/ui/features/registration/RegistrationForm.test.tsx`.
-- [ ] T019 [P] [US2] Agregar pruebas para el error accesible y el mensaje de aceptación de términos del componente `Checkbox` en `src/ui/components/Checkbox/Checkbox.test.tsx`.
+- [X] T018 [P] [US2] Agregar pruebas de errores inline para campos vacíos, nombre de una palabra, correo inválido, contraseña fuera de límites, confirmación distinta, términos no aceptados, limpieza del error y foco en el primer campo inválido en `src/ui/features/registration/RegistrationForm.test.tsx`.
+- [X] T019 [P] [US2] Agregar pruebas para el error accesible y el mensaje de aceptación de términos del componente `Checkbox` en `src/ui/components/Checkbox/Checkbox.test.tsx`.
 
 ### Implementación de la historia 2
 
-- [ ] T020 [US2] Completar `src/ui/features/registration/RegistrationForm.tsx` para mostrar y limpiar errores por campo, validar al enviar y al salir del campo, mover el foco al primer error y asociar cada mensaje con su control.
-- [ ] T021 [US2] Extender `src/ui/components/Checkbox/Checkbox.tsx` y `src/ui/components/Checkbox/Checkbox.module.css` para mostrar el error de aceptación inline y exponer su estado y descripción a tecnologías de asistencia; conservar la etiqueta de texto sin enlace y el uso actual del componente en login.
+- [X] T020 [US2] Completar `src/ui/features/registration/RegistrationForm.tsx` para mostrar y limpiar errores por campo, validar al enviar y al salir del campo, mover el foco al primer error y asociar cada mensaje con su control.
+- [X] T021 [US2] Extender `src/ui/components/Checkbox/Checkbox.tsx` y `src/ui/components/Checkbox/Checkbox.module.css` para mostrar el error de aceptación inline y exponer su estado y descripción a tecnologías de asistencia; conservar la etiqueta de texto sin enlace y el uso actual del componente en login.
 
 **Punto de control**: todos los errores requeridos deben ser visibles y anunciables; corregir un campo debe quitar su error.
 
@@ -72,8 +72,8 @@
 
 **Prueba independiente**: activar cada opción por separado y comprobar que muestra «Próximamente», no inicia una integración y conserva los valores del formulario.
 
-- [ ] T022 [US3] Agregar pruebas de Google y Apple, aviso «Próximamente» y conservación de los datos ingresados en `src/ui/features/registration/RegistrationForm.test.tsx`.
-- [ ] T023 [US3] Implementar las acciones de Google y Apple en `src/ui/features/registration/RegistrationForm.tsx` usando los componentes `SocialButton` y `Alert` existentes, sin borrar ni modificar el estado del formulario.
+- [X] T022 [US3] Agregar pruebas de Google y Apple, aviso «Próximamente» y conservación de los datos ingresados en `src/ui/features/registration/RegistrationForm.test.tsx`.
+- [X] T023 [US3] Implementar las acciones de Google y Apple en `src/ui/features/registration/RegistrationForm.tsx` usando los componentes `SocialButton` y `Alert` existentes, sin borrar ni modificar el estado del formulario.
 
 **Punto de control**: ninguna acción social debe iniciar una autenticación real ni reiniciar el formulario.
 
@@ -83,8 +83,8 @@
 
 **Prueba independiente**: activar el enlace de inicio de sesión desde registro y la acción «Regístrate» desde login; verificar las rutas y la navegación atrás/adelante del navegador.
 
-- [ ] T024 [US4] Agregar pruebas de navegación entre login y registro, incluido el enlace «¿Ya tienes cuenta? Inicia sesión» y los eventos `popstate`, en `src/App.test.tsx`.
-- [ ] T025 [US4] Conectar «¿Ya tienes cuenta? Inicia sesión» en `src/ui/features/registration/RegistrationForm.tsx` y «Regístrate» en `src/ui/features/login/LoginForm.tsx` con la navegación de `src/App.tsx`, conservando operación por teclado y foco visible.
+- [X] T024 [US4] Agregar pruebas de navegación entre login y registro, incluido el enlace «¿Ya tienes cuenta? Inicia sesión» y los eventos `popstate`, en `src/App.test.tsx`.
+- [X] T025 [US4] Conectar «¿Ya tienes cuenta? Inicia sesión» en `src/ui/features/registration/RegistrationForm.tsx` y «Regístrate» en `src/ui/features/login/LoginForm.tsx` con la navegación de `src/App.tsx`, conservando operación por teclado y foco visible.
 
 **Punto de control**: ambas pantallas deben poder alcanzarse mediante las acciones de interfaz y los controles atrás/adelante del navegador.
 
@@ -94,8 +94,8 @@
 
 **Prueba independiente**: revisar manualmente el registro a 320 px, en un ancho móvil y en escritorio; confirmar que móvil muestra el formulario sin panel de marca y que escritorio muestra los dos paneles.
 
-- [ ] T026 [US5] Implementar el diseño adaptable en `src/ui/features/registration/RegistrationScreen.module.css` y `src/ui/features/registration/RegistrationForm.module.css`, con formulario sin panel de marca en pantallas estrechas y distribución de dos paneles en escritorio.
-- [ ] T027 [US5] Ejecutar la revisión visual y de teclado a 320 px y escritorio según `specs/002-registro-usuarios/quickstart.md`; corregir desbordamientos o pérdida de acciones en `src/ui/features/registration/RegistrationScreen.module.css` y registrar el resultado en `specs/002-registro-usuarios/quickstart.md`.
+- [X] T026 [US5] Implementar el diseño adaptable en `src/ui/features/registration/RegistrationScreen.module.css` y `src/ui/features/registration/RegistrationForm.module.css`, con formulario sin panel de marca en pantallas estrechas y distribución de dos paneles en escritorio.
+- [X] T027 [US5] Ejecutar la revisión visual y de teclado a 320 px y escritorio según `specs/002-registro-usuarios/quickstart.md`; corregir desbordamientos o pérdida de acciones en `src/ui/features/registration/RegistrationScreen.module.css` y registrar el resultado en `specs/002-registro-usuarios/quickstart.md`.
 
 **Punto de control**: todas las acciones deben seguir disponibles, el teclado debe conservar un orden lógico y no debe existir desplazamiento horizontal desde 320 px.
 
@@ -103,8 +103,8 @@
 
 **Propósito**: actualizar documentación del proyecto y ejecutar los controles de calidad antes de integrar.
 
-- [ ] T028 [P] Actualizar `README.md` para incluir el registro de demostración, la configuración ficticia `VITE_DEMO_USERS`, las rutas y la limitación de que las cuentas creadas se pierden al recargar.
-- [ ] T029 Ejecutar `npm run verify` según los scripts de `package.json` y completar los escenarios automatizados y manuales de `specs/002-registro-usuarios/quickstart.md`; resolver cualquier fallo antes de integrar.
+- [X] T028 [P] Actualizar `README.md` para incluir el registro de demostración, la configuración ficticia `VITE_DEMO_USERS`, las rutas y la limitación de que las cuentas creadas se pierden al recargar.
+- [ ] T029 Ejecutar `npm run verify` según los scripts de `package.json` y completar los escenarios automatizados y manuales de `specs/002-registro-usuarios/quickstart.md`; resolver cualquier fallo antes de integrar. (Pendiente: la verificación se detiene por archivos `.github/skills/*.md` preexistentes que no cumplen Prettier; la auditoría de dependencias informa vulnerabilidades preexistentes.)
 
 ## Dependencias y orden de ejecución
 
