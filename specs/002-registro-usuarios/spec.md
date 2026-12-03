@@ -18,6 +18,15 @@
 - La pantalla reproduce un panel de marca a la izquierda y un panel de formulario a la derecha en escritorio.
 - La versión móvil muestra solamente el formulario y mantiene el contenido y las acciones utilizables.
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Después de crear una cuenta correctamente y volver a `/login`, ¿debe esa cuenta permitir iniciar sesión durante la misma sesión de la aplicación? → A: Sí, iniciar sesión con ella hasta recargar o cerrar la pestaña.
+- Q: ¿Qué debe ocurrir si alguien intenta registrar un correo que ya tiene una cuenta disponible en esta sesión? → A: Rechazar el registro y mostrar un error inline en el correo, conservando la cuenta existente.
+- Q: ¿Qué debe hacer el texto `términos y condiciones` junto a la casilla de aceptación? → A: Enlazar a un documento existente, cuya URL se definirá antes de implementar.
+- Q: ¿Qué debe aceptar el campo `nombre completo` como valor válido? → A: Exigir nombre y apellido separados por espacio.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Crear una cuenta con datos válidos (Priority: P1)
@@ -33,7 +42,9 @@ Como nuevo cliente de KynWallet, quiero ingresar mis datos y aceptar los términ
 1. **Given** el formulario vacío cargado, **When** el usuario completa todos los campos válidamente y acepta los términos, **Then** el sistema habilita o permite el envío y completa el registro.
 2. **Given** un registro válido enviado, **When** el proceso finaliza correctamente, **Then** el usuario es redirigido a `/login` y encuentra un mensaje de éxito.
 3. **Given** el registro exitoso, **When** el usuario llega a `/login`, **Then** los datos de contraseñas no se muestran ni permanecen visibles en la interfaz.
-4. **Given** un registro válido enviado, **When** la operación está en curso, **Then** el sistema impide envíos adicionales hasta que termine.
+4. **Given** un registro válido completado, **When** el usuario inicia sesión con la cuenta recién creada antes de recargar o cerrar la pestaña, **Then** el acceso se completa correctamente.
+5. **Given** un correo ya registrado durante la sesión actual, **When** el usuario intenta registrarlo de nuevo, **Then** el sistema rechaza el intento, muestra un error junto al correo y conserva la cuenta existente.
+6. **Given** un registro válido enviado, **When** la operación está en curso, **Then** el sistema impide envíos adicionales hasta que termine.
 
 ---
 
@@ -48,12 +59,14 @@ Como nuevo cliente, quiero recibir mensajes claros junto a los campos incorrecto
 **Acceptance Scenarios**:
 
 1. **Given** el formulario cargado, **When** el usuario presiona `Crear cuenta` sin completar los campos obligatorios, **Then** se muestran mensajes junto a nombre completo, correo electrónico, contraseña, confirmación de contraseña y aceptación de términos.
-2. **Given** un correo con formato inválido, **When** el usuario sale del campo o intenta enviar el formulario, **Then** se muestra un mensaje indicando que debe ingresar un correo electrónico válido.
-3. **Given** una contraseña de menos de ocho caracteres, **When** el usuario intenta enviar el formulario, **Then** se muestra un mensaje indicando que la contraseña debe tener al menos ocho caracteres.
-4. **Given** una confirmación distinta de la contraseña, **When** el usuario intenta enviar el formulario, **Then** se muestra un mensaje indicando que las contraseñas no coinciden.
-5. **Given** un campo con error, **When** el usuario corrige ese campo, **Then** el mensaje del campo desaparece.
-6. **Given** el envío con datos inválidos, **When** el sistema presenta los errores, **Then** el foco se mueve al primer campo inválido.
-7. **Given** un campo con error, **When** el campo es leído por una tecnología de asistencia, **Then** anuncia su etiqueta y el mensaje de error asociado.
+2. **Given** el formulario de registro visible, **When** el usuario activa el enlace `términos y condiciones`, **Then** se abre el documento de términos vigente.
+3. **Given** un correo con formato inválido, **When** el usuario sale del campo o intenta enviar el formulario, **Then** se muestra un mensaje indicando que debe ingresar un correo electrónico válido.
+4. **Given** un nombre completo de una sola palabra, **When** el usuario intenta enviar el formulario, **Then** se muestra un error que solicita nombre y apellido.
+5. **Given** una contraseña de menos de ocho caracteres, **When** el usuario intenta enviar el formulario, **Then** se muestra un mensaje indicando que la contraseña debe tener al menos ocho caracteres.
+6. **Given** una confirmación distinta de la contraseña, **When** el usuario intenta enviar el formulario, **Then** se muestra un mensaje indicando que las contraseñas no coinciden.
+7. **Given** un campo con error, **When** el usuario corrige ese campo, **Then** el mensaje del campo desaparece.
+8. **Given** el envío con datos inválidos, **When** el sistema presenta los errores, **Then** el foco se mueve al primer campo inválido.
+9. **Given** un campo con error, **When** el campo es leído por una tecnología de asistencia, **Then** anuncia su etiqueta y el mensaje de error asociado.
 
 ---
 
@@ -109,6 +122,7 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 
 - El nombre completo contiene espacios al inicio o al final: se ignoran al validar y comparar.
 - El nombre completo está vacío o contiene solamente espacios: se rechaza como obligatorio.
+- El nombre completo contiene una sola palabra significativa: se rechaza y se solicita nombre y apellido.
 - El correo contiene mayúsculas o espacios periféricos: se acepta y se normaliza para el registro.
 - El correo supera el límite razonable de longitud: se rechaza con un mensaje válido.
 - La contraseña contiene espacios: se consideran parte de la contraseña y no se recortan.
@@ -118,9 +132,10 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 - El usuario activa `Crear cuenta` varias veces seguidas: solamente se procesa un intento.
 - El usuario modifica un campo mientras se procesa el registro: no puede generar un segundo intento ni alterar el resultado mediante cambios posteriores.
 - El usuario no acepta los términos: no se completa el registro y se muestra el error correspondiente.
+- El correo ya está registrado durante la sesión actual: el registro se rechaza, se muestra un error inline y la cuenta original permanece disponible para iniciar sesión.
 - El registro falla inesperadamente: se muestra un mensaje comprensible sin revelar detalles técnicos.
 - La configuración necesaria para el registro no está disponible: se informa al usuario sin exponer secretos ni detalles internos.
-- El usuario recarga la página durante o después del registro: no se presume que exista una cuenta persistida fuera del alcance acordado.
+- La cuenta creada deja de estar disponible para iniciar sesión después de recargar la página o cerrar la pestaña.
 
 ## Requirements *(mandatory)*
 
@@ -128,7 +143,7 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 
 - **FR-001**: El sistema DEBE mostrar una pantalla de registro con nombre completo, correo electrónico, contraseña, confirmación de contraseña, aceptación de términos y condiciones y un botón `Crear cuenta`.
 - **FR-002**: El sistema DEBE reproducir la estructura visual, la jerarquía y los textos del frame `04 · Registro` de Figma, nodo `31:2`.
-- **FR-003**: El nombre completo DEBE ser obligatorio y NO DEBE contener solamente espacios.
+- **FR-003**: El nombre completo DEBE incluir nombre y apellido como mínimo, separados por uno o más espacios; los espacios periféricos DEBEN ignorarse.
 - **FR-004**: El correo electrónico DEBE ser obligatorio y DEBE tener formato válido y longitud máxima razonable.
 - **FR-005**: La contraseña DEBE ser obligatoria, tener al menos ocho caracteres y respetar espacios internos.
 - **FR-006**: La confirmación de contraseña DEBE ser obligatoria y DEBE coincidir exactamente con la contraseña.
@@ -142,14 +157,17 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 - **FR-014**: Durante el proceso de registro, el botón `Crear cuenta` DEBE mostrar un estado de carga y DEBE impedir envíos adicionales.
 - **FR-015**: Ante un registro correcto, el sistema DEBE redirigir al usuario a `/login` y mostrar un mensaje de éxito.
 - **FR-016**: El mensaje de éxito DEBE indicar claramente que la cuenta fue creada, sin incluir contraseña ni datos sensibles.
-- **FR-017**: El botón de Google DEBE mostrar una alerta con el texto `Próximamente` y NO DEBE iniciar autenticación real.
-- **FR-018**: El botón de Apple DEBE mostrar una alerta con el texto `Próximamente` y NO DEBE iniciar autenticación real.
-- **FR-019**: Activar las opciones sociales NO DEBE borrar ni modificar los datos ingresados en el formulario.
-- **FR-020**: El enlace `¿Ya tienes cuenta? Inicia sesión` DEBE llevar a `/login`.
-- **FR-021**: La interfaz DEBE adaptarse a anchos desde 320 px hasta escritorio sin desplazamiento horizontal.
-- **FR-022**: En anchos reducidos, el panel de marca puede simplificarse u ocultarse siempre que permanezca visible el acceso al formulario.
-- **FR-023**: Los errores inesperados DEBEN mostrarse con un mensaje comprensible y sin detalles técnicos internos.
-- **FR-024**: Todo dato ingresado por el usuario DEBE validarse antes de iniciar el registro.
+- **FR-017**: La cuenta creada DEBE estar disponible para iniciar sesión durante la sesión actual de la aplicación y DEBE dejar de estar disponible al recargar la página o cerrar la pestaña.
+- **FR-018**: El sistema NO DEBE permitir dos cuentas con el mismo correo normalizado durante la sesión actual y DEBE mostrar un error inline sin reemplazar la cuenta existente.
+- **FR-019**: El botón de Google DEBE mostrar una alerta con el texto `Próximamente` y NO DEBE iniciar autenticación real.
+- **FR-020**: El botón de Apple DEBE mostrar una alerta con el texto `Próximamente` y NO DEBE iniciar autenticación real.
+- **FR-021**: Activar las opciones sociales NO DEBE borrar ni modificar los datos ingresados en el formulario.
+- **FR-022**: El enlace `¿Ya tienes cuenta? Inicia sesión` DEBE llevar a `/login`.
+- **FR-023**: La interfaz DEBE adaptarse a anchos desde 320 px hasta escritorio sin desplazamiento horizontal.
+- **FR-024**: En anchos reducidos, el panel de marca puede simplificarse u ocultarse siempre que permanezca visible el acceso al formulario.
+- **FR-025**: Los errores inesperados DEBEN mostrarse con un mensaje comprensible y sin detalles técnicos internos.
+- **FR-026**: Todo dato ingresado por el usuario DEBE validarse antes de iniciar el registro.
+- **FR-027**: El texto `términos y condiciones` DEBE enlazar al documento vigente; la URL correspondiente DEBE estar definida antes de iniciar la implementación.
 
 ### Key Entities
 
@@ -173,15 +191,15 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 
 ## Assumptions
 
-- El registro será una demostración funcional sin creación real de cuentas ni integración con un proveedor externo.
+- El registro será una demostración funcional: la cuenta se mantendrá en memoria para permitir iniciar sesión en la sesión actual, sin persistir después de recargar o cerrar la pestaña ni integrarse con un proveedor externo.
 - El correo se trata sin distinguir mayúsculas y ignorando espacios periféricos.
 - La contraseña debe tener entre ocho y 128 caracteres.
-- La longitud máxima razonable del nombre completo es de 80 caracteres.
+- La longitud máxima razonable del nombre completo es de 80 caracteres y debe contener al menos dos palabras separadas por espacios.
 - La longitud máxima razonable del correo electrónico es de 254 caracteres.
-- Los términos y condiciones muestran o representan una aceptación obligatoria; no se especifica un documento externo en esta fase.
+- La aceptación de términos y condiciones es obligatoria y el enlace debe abrir el documento vigente; la URL debe proporcionarse antes de iniciar la implementación.
 - Google y Apple son elementos visuales de demostración y sus integraciones reales quedan fuera de alcance.
 - El flujo finaliza al redirigir a `/login` con un mensaje de éxito.
-- Después de una recarga, el registro no garantiza persistencia salvo que se apruebe una regla posterior.
+- Después de una recarga o de cerrar la pestaña, la cuenta registrada deja de estar disponible.
 
 ## Out of Scope
 
