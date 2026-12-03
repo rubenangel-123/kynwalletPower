@@ -6,7 +6,7 @@
 - The current composition root creates demo accounts from `VITE_DEMO_USERS`, then injects authentication into the app. `InMemoryAuthGateway` currently receives a readonly account list.
 - Existing UI primitives include text/password fields, checkbox, button, alert, social button, divider, and a brand panel.
 - Vitest, Testing Library, jsdom, axe-core, ESLint, Prettier, TypeScript, and Vite are already configured. No new dependency is required.
-- The clarified spec requires newly registered accounts to work in login for the current SPA session only. It also requires duplicate normalized email rejection, full name to contain first and last name, and a real terms document link.
+- The clarified spec requires newly registered accounts to work in login for the current SPA session only. It also requires duplicate normalized email rejection and full name to contain first and last name. For this demo, terms acceptance remains required but its label has no link; the official URL is deferred to a future update.
 - Figma frame `31:2` could not be read through the authenticated MCP account. Use the screenshot supplied in the conversation as the visual fallback.
 
 ## Decisions
@@ -35,11 +35,11 @@
 
 **Rules from the clarified spec**: trimmed full name with first and last name (maximum 80 characters); trimmed and case-normalized email (maximum 254 characters); password of 8–128 characters; exact password confirmation; explicit acceptance of terms; reject duplicate normalized email and preserve the existing account.
 
-### Terms URL
+### Terms text in this demo
 
-**Decision**: Treat the official terms URL as an explicit pre-implementation dependency. Do not invent a URL, link to `#`, or present a non-functional control.
+**Decision**: Show the terms-and-conditions label as plain text without a link in this demo. Keep checkbox acceptance required. Add the official KynWallet terms URL in a later update when it is provided.
 
-**Why**: The clarification explicitly says the URL must be supplied before implementation.
+**Why**: The user confirmed the URL is not critical for this demo and should not block implementation. Do not invent a URL or use a placeholder.
 
 ### UI and responsive behavior
 
@@ -53,6 +53,6 @@
 
 **Why**: The spec explicitly excludes real integrations.
 
-## Open dependency
+## Deferred update
 
-Obtain the canonical terms-and-conditions URL before implementation. This is the only unresolved product input identified during planning; no speculative value should be used.
+The official terms URL is intentionally absent from this demo and is not an implementation blocker. Add the canonical URL when KynWallet provides it.

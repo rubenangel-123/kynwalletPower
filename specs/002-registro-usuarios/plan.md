@@ -30,7 +30,7 @@ Implementar una pantalla de registro adaptable que valide el nombre completo, co
 - Agregar la navegación entre `/register` y `/login` dentro de la aplicación existente. Tras un registro exitoso, llevar el aviso de éxito a la pantalla de login.
 - Reutilizar `TextField`, `PasswordField`, `Checkbox`, `Button`, `Alert`, `SocialButton`, `Divider` y los componentes existentes de marca y distribución cuando sus APIs sean adecuadas. Adaptar el texto del panel de marca mediante props, sin cambiar el texto del login.
 - Seguir la captura proporcionada y los tokens de diseño existentes. El MCP de Figma no pudo obtener los datos del frame por permisos de la cuenta; la captura facilitada por el usuario será la referencia visual.
-- No agregar una URL real de términos ni un enlace provisional. Tal como indica la especificación, la URL oficial es un requisito previo para implementar.
+- En esta demostración, mostrar el texto de términos sin enlace y mantener obligatoria la casilla de aceptación. La URL oficial se incorporará en una actualización futura; su ausencia no bloquea esta implementación.
 
 ## Verificación de la Constitución
 
@@ -45,11 +45,11 @@ Implementar una pantalla de registro adaptable que valide el nombre completo, co
 | 7. Gestión de dependencias | No se agregan paquetes, por lo que no se requiere aprobación de nuevas licencias, mantenimiento o vulnerabilidades. Se conservan las verificaciones existentes del repositorio. |
 | 8. Estándares de calidad | Agregar pruebas unitarias, de integración, de UI y accesibilidad, proporcionales al flujo; reutilizar componentes y tokens; actualizar la documentación relacionada. |
 | 8.4 Accesibilidad | Apuntar a WCAG 2.1 AA: etiquetas, asociación de errores inline, operación por teclado, foco en el primer error, foco visible, anuncios semánticos de estado y verificaciones con axe-core, además de revisión manual. |
-| 8.7 Observabilidad | El repositorio no dispone de una herramienta de logs o métricas. Desviación propuesta de la Constitución 8.7: no agregar telemetría a esta demostración solo de cliente; mostrar los errores explícitamente y no emitir credenciales. Requiere aprobación como excepción temporal antes de implementar; vencería antes de autenticación de producción o el 2027-03-02, lo que ocurra primero. |
+| 8.7 Observabilidad | Excepción temporal aprobada por el usuario el 2026-12-02: no agregar telemetría a esta demostración solo de cliente; mostrar los errores explícitamente y no emitir credenciales. Vence antes de habilitar autenticación de producción o el 2027-03-02, lo que ocurra primero. |
 | 9. Gobernanza y trazabilidad | Relacionar la implementación y las pruebas automatizadas con los requisitos funcionales y escenarios de la especificación; ejecutar los controles de calidad requeridos antes de revisión e integración. |
 | Verificación | Ejecutar pruebas específicas durante el desarrollo y, después, lint, formato, comprobación de tipos, pruebas, cobertura, build, auditorías de dependencias y licencias, y análisis de secretos mediante `verify`. |
 
-**Bloqueos antes de implementar**: el responsable del producto debe proporcionar la URL oficial de términos y condiciones requerida por la especificación y aprobar —o reemplazar— la excepción temporal propuesta para la Constitución 8.7. No se identificaron otras desviaciones constitucionales.
+**Bloqueos antes de implementar**: no hay bloqueos pendientes. La URL oficial de términos queda fuera del alcance de esta demostración y se añadirá en una actualización futura. La excepción temporal de la Constitución 8.7 fue aprobada por el usuario el 2026-12-02 y tiene vencimiento registrado arriba.
 
 ## Estructura del proyecto
 
@@ -106,7 +106,7 @@ El árbol es orientativo: al implementar, se deben seguir las convenciones exist
 
 ## Riesgos y dependencias
 
-- **Requisito previo a la implementación**: falta la URL oficial de «Términos y condiciones» en la especificación. No se debe usar una dirección inventada ni un enlace provisional.
-- **Aprobación de gobernanza requerida**: la aplicación no tiene infraestructura de observabilidad. Se propone no agregar analítica ni logs a esta demostración, mostrar los errores explícitamente y registrar una excepción temporal a la Constitución 8.7 hasta el 2027-03-02 o hasta que exista autenticación de producción, lo que ocurra primero.
+- **URL de términos diferida**: esta demostración mostrará el texto de términos sin enlace y seguirá exigiendo su aceptación. La URL oficial se añadirá en una actualización futura; no se usará una dirección inventada ni un enlace provisional.
+- **Excepción de gobernanza aprobada**: la aplicación no tiene infraestructura de observabilidad. El usuario aprobó el 2026-12-02 no agregar analítica ni logs a esta demostración; los errores deben mostrarse explícitamente y nunca incluir credenciales. La excepción vence el 2027-03-02 o al habilitar autenticación de producción, lo que ocurra primero.
 - El flujo de registro es deliberadamente una demostración: las cuentas y contraseñas viven en la memoria del cliente y se pierden al recargar la página; no es autenticación segura para producción.
 - El MCP de Figma no tuvo acceso con la cuenta conectada. Para la revisión visual se usará la captura ya proporcionada por el usuario.

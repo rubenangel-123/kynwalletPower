@@ -17,7 +17,7 @@ The form must not create an account unless every field is valid and terms are ac
 ## Integrations and terms
 
 - Google and Apple actions show a visible “Próximamente” notice, preserve entered form data, and do not start an external flow.
-- The terms link must use the official URL provided before implementation. Do not use a placeholder URL.
+- In this demo, render the terms-and-conditions text without a link. Do not use a placeholder URL; add the official KynWallet URL in a future update. Acceptance remains required.
 - Passwords are hidden by default and must not appear in success/error messages.
 
 ## Layout and accessibility

@@ -24,7 +24,8 @@
 
 - Q: Después de crear una cuenta correctamente y volver a `/login`, ¿debe esa cuenta permitir iniciar sesión durante la misma sesión de la aplicación? → A: Sí, iniciar sesión con ella hasta recargar o cerrar la pestaña.
 - Q: ¿Qué debe ocurrir si alguien intenta registrar un correo que ya tiene una cuenta disponible en esta sesión? → A: Rechazar el registro y mostrar un error inline en el correo, conservando la cuenta existente.
-- Q: ¿Qué debe hacer el texto `términos y condiciones` junto a la casilla de aceptación? → A: Enlazar a un documento existente, cuya URL se definirá antes de implementar.
+- Q: ¿Qué debe hacer el texto `términos y condiciones` junto a la casilla de aceptación? → A: En esta demostración se muestra como texto sin enlace; la URL oficial se añadirá en una actualización futura. La aceptación sigue siendo obligatoria.
+- Q: ¿La falta de la URL oficial de términos debe bloquear esta demostración? → A: No; no se incluirá un enlace provisional y la URL no es un bloqueo para implementar la demo.
 - Q: ¿Qué debe aceptar el campo `nombre completo` como valor válido? → A: Exigir nombre y apellido separados por espacio.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -59,7 +60,7 @@ Como nuevo cliente, quiero recibir mensajes claros junto a los campos incorrecto
 **Acceptance Scenarios**:
 
 1. **Given** el formulario cargado, **When** el usuario presiona `Crear cuenta` sin completar los campos obligatorios, **Then** se muestran mensajes junto a nombre completo, correo electrónico, contraseña, confirmación de contraseña y aceptación de términos.
-2. **Given** el formulario de registro visible, **When** el usuario activa el enlace `términos y condiciones`, **Then** se abre el documento de términos vigente.
+2. **Given** el formulario de registro visible en esta demostración, **When** el usuario revisa el texto `términos y condiciones`, **Then** se muestra como texto sin enlace y la casilla de aceptación sigue siendo obligatoria.
 3. **Given** un correo con formato inválido, **When** el usuario sale del campo o intenta enviar el formulario, **Then** se muestra un mensaje indicando que debe ingresar un correo electrónico válido.
 4. **Given** un nombre completo de una sola palabra, **When** el usuario intenta enviar el formulario, **Then** se muestra un error que solicita nombre y apellido.
 5. **Given** una contraseña de menos de ocho caracteres, **When** el usuario intenta enviar el formulario, **Then** se muestra un mensaje indicando que la contraseña debe tener al menos ocho caracteres.
@@ -167,7 +168,7 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 - **FR-024**: En anchos reducidos, el panel de marca puede simplificarse u ocultarse siempre que permanezca visible el acceso al formulario.
 - **FR-025**: Los errores inesperados DEBEN mostrarse con un mensaje comprensible y sin detalles técnicos internos.
 - **FR-026**: Todo dato ingresado por el usuario DEBE validarse antes de iniciar el registro.
-- **FR-027**: El texto `términos y condiciones` DEBE enlazar al documento vigente; la URL correspondiente DEBE estar definida antes de iniciar la implementación.
+- **FR-027**: En esta demostración, el texto `términos y condiciones` DEBE mostrarse sin enlace hasta que se proporcione la URL oficial de KynWallet. La falta de la URL NO DEBE bloquear el registro de demostración; la aceptación de los términos continúa siendo obligatoria.
 
 ### Key Entities
 
@@ -196,7 +197,7 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 - La contraseña debe tener entre ocho y 128 caracteres.
 - La longitud máxima razonable del nombre completo es de 80 caracteres y debe contener al menos dos palabras separadas por espacios.
 - La longitud máxima razonable del correo electrónico es de 254 caracteres.
-- La aceptación de términos y condiciones es obligatoria y el enlace debe abrir el documento vigente; la URL debe proporcionarse antes de iniciar la implementación.
+- La aceptación de términos y condiciones es obligatoria. Por alcance de esta demostración, el texto se muestra sin enlace; la URL oficial se añadirá en una actualización futura y no bloquea esta implementación.
 - Google y Apple son elementos visuales de demostración y sus integraciones reales quedan fuera de alcance.
 - El flujo finaliza al redirigir a `/login` con un mensaje de éxito.
 - Después de una recarga o de cerrar la pestaña, la cuenta registrada deja de estar disponible.
@@ -211,4 +212,5 @@ Como usuario de teléfono, quiero completar el registro en una pantalla reducida
 - Bloqueo por intentos fallidos.
 - Política avanzada de complejidad de contraseñas.
 - Gestión real de aceptación, versión o auditoría de términos y condiciones.
+- Enlace al documento legal oficial de términos y condiciones; se añadirá cuando KynWallet proporcione la URL vigente.
 - Eliminación o modificación posterior de cuentas.

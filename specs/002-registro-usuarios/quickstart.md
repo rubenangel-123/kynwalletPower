@@ -4,7 +4,7 @@
 
 - Node.js `>=20`, as declared by the repository's `package.json`.
 - npm and the repository dependencies installed.
-- The canonical terms-and-conditions URL supplied before implementation.
+- No terms URL is needed for this demo; the label is plain text and acceptance remains required.
 
 ## Start the application
 
@@ -19,7 +19,7 @@ Open the local Vite URL and navigate to `/register`.
 
 1. Submit the empty form. Confirm each required field displays an inline error and no account is created.
 2. Enter a one-part name, malformed email, password shorter than eight characters, mismatched confirmation, and leave terms unchecked. Confirm each corresponding validation appears.
-3. Enter valid details but leave terms unchecked. Confirm registration remains blocked.
+3. Confirm the terms label is plain text without a link. Enter valid details but leave the checkbox unchecked; confirm registration remains blocked.
 4. Accept terms and enter valid details. Confirm navigation to `/login` and an announced success message.
 5. Sign in with the new email and password before reloading. Confirm it works in the current SPA session.
 6. Attempt registration with the same email using different casing or surrounding spaces. Confirm the duplicate is rejected and the original account remains usable.
